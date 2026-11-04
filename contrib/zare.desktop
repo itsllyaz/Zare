@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Zare
+Name[am]=ዛሬ
+GenericName=Ethiopian Calendar
+Comment=Ethiopian date and calendar for Linux desktops
+Comment[am]=የኢትዮጵያ ቀን እና የቀን መደብ
+Exec=zare gui
+Icon=zare
+Terminal=false
+Categories=Utility;Calendar;
+Keywords=ethiopian;calendar;amharic;date;
+StartupNotify=false

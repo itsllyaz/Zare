@@ -1,0 +1,21 @@
+/* Zare Waybar styling. Add this to ~/.config/waybar/style.css. */
+#custom-zare {
+  min-width: 0;
+  margin: 0 4px;
+  padding: 0 9px;
+  border-radius: 8px;
+  color: #e8e3d5;
+  font-weight: 600;
+}
+
+#custom-zare.ethiopian-calendar {
+  color: #e8e3d5;
+}
+
+#custom-zare.ethiopian-calendar:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+#custom-zare.error {
+  color: #f08a7e;
+}

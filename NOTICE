@@ -1,0 +1,29 @@
+Zare (ዛሬ)
+=========
+
+Zare is a Linux-first Ethiopian calendar application derived from ZemenBar,
+originally created by Yafet Getachew and contributors:
+https://github.com/yafetgetachew/zemenbar
+
+The original ZemenBar project is licensed under the Mozilla Public License 2.0.
+Zare preserves the same license. See LICENSE for the full text.
+
+Calendar and localization inspiration
+-------------------------------------
+
+ZemenBar was inspired by EthCal by Dagim G. Astatkie:
+https://github.com/dagimg-dot/EthCal
+
+The original Rust implementation used the `ethiopic-calendar` crate by
+Frectonz:
+https://github.com/frectonz/ethiopic-calendar
+
+Zare reimplements the calendar calculations in Go and keeps the useful
+Ethiopian date conversion, month, weekday, numeral, localization and holiday
+behavior from the original project.
+
+Third-party software
+--------------------
+
+The frontend bundles React and React DOM, which are distributed under the MIT
+license. Their license notices are retained in the generated frontend bundle.

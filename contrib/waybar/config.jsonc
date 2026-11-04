@@ -1,0 +1,13 @@
+// Merge the "custom/zare" block into ~/.config/waybar/config.jsonc
+// and add "custom/zare" to modules-right (or modules-left).
+{
+  "modules-right": ["custom/zare", "clock", "battery", "network", "tray"],
+  "custom/zare": {
+    "exec": "zare waybar",
+    "return-type": "json",
+    "interval": 60,
+    "tooltip": true,
+    "format": "{}",
+    "on-click": "zare gui"
+  }
+}
