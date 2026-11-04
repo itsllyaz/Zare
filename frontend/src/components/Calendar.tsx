@@ -99,7 +99,13 @@ export function Calendar({
               className={classes}
               onClick={() => onSelect(day.day)}
               aria-pressed={isSelected}
-              aria-label={dayLabel(day.day, monthName, year, day.holidays)}
+              aria-label={dayLabel(
+                day.day,
+                monthName,
+                year,
+                day.holidays,
+                settings.language,
+              )}
             >
               <span className="calendar__daynumber">
                 {settings.numerals === "geez"
@@ -168,9 +174,14 @@ function dayLabel(
   day: number,
   month: string,
   year: string,
-  holidays?: Holiday[],
+  holidays: Holiday[] | undefined,
+  language: Settings["language"],
 ): string {
-  const names = (holidays ?? []).map((holiday) => holiday.name_en).join(", ");
+  const names = (holidays ?? [])
+    .map((holiday) =>
+      language === "am" ? holiday.name_am : holiday.name_en,
+    )
+    .join(", ");
   const base = `${month} ${day}, ${year}`;
   return names ? `${base}: ${names}` : base;
 }
