@@ -8,14 +8,20 @@ extern void zareHandleMessage(char *message);
 static GtkWidget *zare_window = NULL;
 static WebKitWebView *zare_view = NULL;
 static gboolean zare_ready = FALSE;
+static gboolean zare_has_focus = FALSE;
 
 static gboolean zare_mark_ready(gpointer data) {
 	zare_ready = TRUE;
 	return G_SOURCE_REMOVE;
 }
 
+static gboolean zare_on_focus_in(GtkWidget *widget, GdkEventFocus *event, gpointer data) {
+	zare_has_focus = TRUE;
+	return FALSE;
+}
+
 static gboolean zare_on_focus_out(GtkWidget *widget, GdkEventFocus *event, gpointer data) {
-	if (zare_ready) {
+	if (zare_ready && zare_has_focus) {
 		gtk_widget_destroy(widget);
 	}
 	return FALSE;
@@ -57,6 +63,7 @@ static void zare_on_destroy(GtkWidget *widget, gpointer data) {
 	zare_window = NULL;
 	zare_view = NULL;
 	zare_ready = FALSE;
+	zare_has_focus = FALSE;
 	gtk_main_quit();
 }
 
@@ -105,6 +112,7 @@ int zare_run(const char *uri, int width, int height) {
 	webkit_user_content_manager_register_script_message_handler(manager, "zare");
 
 	g_signal_connect(view, "load-failed", G_CALLBACK(zare_on_load_failed), NULL);
+	g_signal_connect(window, "focus-in-event", G_CALLBACK(zare_on_focus_in), NULL);
 	g_signal_connect(window, "focus-out-event", G_CALLBACK(zare_on_focus_out), NULL);
 	g_signal_connect(window, "key-press-event", G_CALLBACK(zare_on_key_press), NULL);
 	g_signal_connect(window, "map-event", G_CALLBACK(zare_on_map), NULL);
