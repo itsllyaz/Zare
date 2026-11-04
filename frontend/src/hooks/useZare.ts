@@ -57,6 +57,8 @@ export function useZare(): ZareApi {
   const todayRef = useRef<TodayInfo | null>(null);
   const saveTimer = useRef<number | null>(null);
   const statusTimer = useRef<number | null>(null);
+  const pendingSave = useRef<Settings | null>(null);
+  const savePromise = useRef<Promise<void> | null>(null);
 
   useEffect(() => {
     settingsRef.current = state.settings;
@@ -135,40 +137,63 @@ export function useZare(): ZareApi {
     };
   }, []);
 
+  const save = useCallback(
+    async (next: Settings) => {
+      try {
+        const result = await call<SaveSettingsResult>("save_settings", next);
+        setState((current) => ({
+          ...current,
+          settings: result.settings,
+          today: result.today,
+          saving: false,
+        }));
+        const view = viewRef.current;
+        if (view) {
+          await loadMonth(view.year, view.month);
+        }
+        showStatus("saved");
+      } catch (error) {
+        setState((current) => ({
+          ...current,
+          saving: false,
+          error: error instanceof Error ? error.message : String(error),
+        }));
+      }
+    },
+    [loadMonth, showStatus],
+  );
+
+  const queueSave = useCallback(
+    (next: Settings) => {
+      const previous = savePromise.current ?? Promise.resolve();
+      const current = previous.then(() => save(next));
+      const tracked = current.finally(() => {
+        if (savePromise.current === tracked) {
+          savePromise.current = null;
+        }
+      });
+      savePromise.current = tracked;
+      return tracked;
+    },
+    [save],
+  );
+
   const persist = useCallback(
     (next: Settings) => {
+      pendingSave.current = next;
       if (saveTimer.current !== null) {
         window.clearTimeout(saveTimer.current);
       }
       setState((current) => ({ ...current, saving: true }));
-      saveTimer.current = window.setTimeout(async () => {
+      saveTimer.current = window.setTimeout(() => {
         saveTimer.current = null;
-        try {
-          const result = await call<SaveSettingsResult>(
-            "save_settings",
-            next,
-          );
-          setState((current) => ({
-            ...current,
-            settings: result.settings,
-            today: result.today,
-            saving: false,
-          }));
-          const view = viewRef.current;
-          if (view) {
-            await loadMonth(view.year, view.month);
-          }
-          showStatus("saved");
-        } catch (error) {
-          setState((current) => ({
-            ...current,
-            saving: false,
-            error: error instanceof Error ? error.message : String(error),
-          }));
-        }
+        const pending = pendingSave.current;
+        if (!pending) return;
+        pendingSave.current = null;
+        void queueSave(pending);
       }, SAVE_DELAY);
     },
-    [loadMonth, showStatus],
+    [queueSave],
   );
 
   const changeSettings = useCallback(
@@ -244,8 +269,21 @@ export function useZare(): ZareApi {
   }, [showStatus]);
 
   const close = useCallback(() => {
-    notify("close");
-  }, []);
+    void (async () => {
+      if (saveTimer.current !== null) {
+        window.clearTimeout(saveTimer.current);
+        saveTimer.current = null;
+      }
+      const pending = pendingSave.current;
+      if (pending) {
+        pendingSave.current = null;
+        await queueSave(pending);
+      } else if (savePromise.current) {
+        await savePromise.current;
+      }
+      notify("close");
+    })();
+  }, [queueSave]);
 
   const dismissStatus = useCallback(() => {
     if (statusTimer.current !== null) {
