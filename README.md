@@ -72,7 +72,7 @@ sudo dnf install gcc golang nodejs npm \
 ## Build and install
 
 ```sh
-git clone https://github.com/yafetgetachew/zemenbar.git zare
+git clone https://github.com/itsllyaz/zare.git zare
 cd zare
 make
 sudo make install

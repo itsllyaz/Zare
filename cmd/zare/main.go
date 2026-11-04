@@ -13,14 +13,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yafetgetachew/zare/internal/api"
-	"github.com/yafetgetachew/zare/internal/application"
-	"github.com/yafetgetachew/zare/internal/calendar"
-	"github.com/yafetgetachew/zare/internal/clipboard"
-	"github.com/yafetgetachew/zare/internal/config"
-	"github.com/yafetgetachew/zare/internal/formatter"
-	"github.com/yafetgetachew/zare/internal/gui"
-	"github.com/yafetgetachew/zare/internal/waybar"
+	"github.com/itsllyaz/zare/internal/api"
+	"github.com/itsllyaz/zare/internal/application"
+	"github.com/itsllyaz/zare/internal/calendar"
+	"github.com/itsllyaz/zare/internal/clipboard"
+	"github.com/itsllyaz/zare/internal/config"
+	"github.com/itsllyaz/zare/internal/formatter"
+	"github.com/itsllyaz/zare/internal/gui"
+	"github.com/itsllyaz/zare/internal/waybar"
 )
 
 var version = "0.1.0"

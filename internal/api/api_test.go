@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yafetgetachew/zare/internal/calendar"
-	"github.com/yafetgetachew/zare/internal/config"
+	"github.com/itsllyaz/zare/internal/calendar"
+	"github.com/itsllyaz/zare/internal/config"
 )
 
 func testService(t *testing.T) *Service {

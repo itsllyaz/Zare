@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yafetgetachew/zare/internal/calendar"
+	"github.com/itsllyaz/zare/internal/calendar"
 )
 
 // Config contains all persisted user preferences.

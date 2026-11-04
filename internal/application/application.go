@@ -5,10 +5,10 @@ package application
 import (
 	"time"
 
-	"github.com/yafetgetachew/zare/internal/calendar"
-	"github.com/yafetgetachew/zare/internal/config"
-	"github.com/yafetgetachew/zare/internal/formatter"
-	"github.com/yafetgetachew/zare/internal/waybar"
+	"github.com/itsllyaz/zare/internal/calendar"
+	"github.com/itsllyaz/zare/internal/config"
+	"github.com/itsllyaz/zare/internal/formatter"
+	"github.com/itsllyaz/zare/internal/waybar"
 )
 
 // App is a configured calendar application instance.

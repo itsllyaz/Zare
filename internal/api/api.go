@@ -10,11 +10,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yafetgetachew/zare/internal/application"
-	"github.com/yafetgetachew/zare/internal/calendar"
-	"github.com/yafetgetachew/zare/internal/clipboard"
-	"github.com/yafetgetachew/zare/internal/config"
-	"github.com/yafetgetachew/zare/internal/formatter"
+	"github.com/itsllyaz/zare/internal/application"
+	"github.com/itsllyaz/zare/internal/calendar"
+	"github.com/itsllyaz/zare/internal/clipboard"
+	"github.com/itsllyaz/zare/internal/config"
+	"github.com/itsllyaz/zare/internal/formatter"
 )
 
 // GregorianInfo is the Gregorian date shown next to the Ethiopian date.

@@ -1,3 +1,3 @@
-module github.com/yafetgetachew/zare
+module github.com/itsllyaz/zare
 
 go 1.23

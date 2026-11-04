@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yafetgetachew/zare/internal/calendar"
+	"github.com/itsllyaz/zare/internal/calendar"
 )
 
 var (

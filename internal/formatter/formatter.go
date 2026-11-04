@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yafetgetachew/zare/internal/calendar"
+	"github.com/itsllyaz/zare/internal/calendar"
 )
 
 // Options controls date formatting.

@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yafetgetachew/zare/internal/calendar"
-	"github.com/yafetgetachew/zare/internal/config"
-	"github.com/yafetgetachew/zare/internal/formatter"
+	"github.com/itsllyaz/zare/internal/calendar"
+	"github.com/itsllyaz/zare/internal/config"
+	"github.com/itsllyaz/zare/internal/formatter"
 )
 
 // Class is the CSS class attached to the Waybar module.
