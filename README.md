@@ -11,6 +11,8 @@ Zare is a Linux-first rewrite of
 stack was replaced with Go, React and TypeScript. There is no Electron, no Tauri
 runtime, no permanent HTTP server, no database and no network access.
 
+[![XERJ Corpus Hub Contributor](https://hub.xerj.org/contributors/itsllyaz/badge.svg)](https://hub.xerj.org/contributors/itsllyaz)
+
 ![Zare calendar](docs/images/calendar.png)
 
 ## Features
